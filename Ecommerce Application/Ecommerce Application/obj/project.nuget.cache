@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "iFPlcuv/ZPs=",
+  "dgSpecHash": "/OeHTehLrIQ=",
   "success": true,
-  "projectFilePath": "D:\\websites\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
+  "projectFilePath": "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Siddharth\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\Siddharth\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

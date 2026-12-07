@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\websites\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj": {}
+    "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj": {}
   },
   "projects": {
-    "D:\\websites\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj": {
+    "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\websites\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
+        "projectUniqueName": "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
         "projectName": "Ecommerce Application",
-        "projectPath": "D:\\websites\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
+        "projectPath": "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\Ecommerce Application.csproj",
         "packagesPath": "C:\\Users\\Siddharth\\.nuget\\packages\\",
-        "outputPath": "D:\\websites\\Ecommerce Application\\Ecommerce Application\\obj\\",
+        "outputPath": "D:\\websites\\Revision Project\\Ecommerce Application\\Ecommerce Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
