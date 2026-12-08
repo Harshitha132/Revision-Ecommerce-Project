@@ -20,3 +20,12 @@
 
   <p>Your name is: {{ userName }}</p>
 </section>
+<section class="weather-section">
+  <h2>Backend API Response</h2>
+<p>Records received: {{ weatherData().length }}</p>
+<div *ngFor="let weather of weatherData()">    <p>Date: {{ weather.date }}</p>
+    <p>Temperature: {{ weather.temperatureC }} °C</p>
+    <p>Summary: {{ weather.summary }}</p>
+    <hr>
+  </div>
+</section>

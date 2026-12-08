@@ -18,4 +18,7 @@ describe('Home', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  it('should have the correct store name', () => {
+  expect(component.storeName).toBe('E-Commerce Store');
+});
 });
