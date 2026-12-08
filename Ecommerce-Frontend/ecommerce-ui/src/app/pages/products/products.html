@@ -1,4 +1,10 @@
 <section class="products-page">
   <h1>Our Products</h1>
   <p>Explore our collection of amazing products.</p>
+
+  <app-product-card
+productName="Mobile"    [productPrice]="50000"
+    (addToCart)="onProductAdded($event)">
+  </app-product-card>
+
 </section>

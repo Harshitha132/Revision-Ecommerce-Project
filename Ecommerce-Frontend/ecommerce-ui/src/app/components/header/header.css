@@ -16,3 +16,7 @@ nav a {
   color: white;
   text-decoration: none;
 }
+nav a.active {
+  color: #facc15;
+  font-weight: bold;
+}

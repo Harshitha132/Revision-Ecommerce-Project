@@ -1,5 +1,22 @@
 <section class="hero">
-  <h1>Welcome to E-Commerce Store</h1>
+  <h1>Welcome to {{ storeName }}</h1>
   <p>Discover amazing products at the best prices.</p>
-  <button>Shop Now</button>
+
+  <button
+    [disabled]="isButtonDisabled"
+    (click)="onShopNow()">
+    Shop Now
+  </button>
+</section>
+
+<section class="user-section">
+  <h2>Enter Your Name</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="userName"
+    placeholder="Enter your name"
+  />
+
+  <p>Your name is: {{ userName }}</p>
 </section>
