@@ -31,6 +31,13 @@ namespace Ecommerce.Application.Data
                 .HasIndex(c => c.CategoryName)
                 .IsUnique();
 
+            // Category - One-to-Many - Product
+            modelBuilder.Entity<Product>()
+                .HasOne(p => p.Category)
+                .WithMany(c => c.Products)
+                .HasForeignKey(p => p.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             // Products
             modelBuilder.Entity<Product>()
                 .Property(p => p.Price)
