@@ -40,13 +40,20 @@ namespace Ecommerce.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateCategoryDto dto)
         {
-            var category = await _categoryService.CreateAsync(dto);
+            try
+            {
+                var category = await _categoryService.CreateAsync(dto);
 
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = category.CategoryId },
-                category
-            );
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new { id = category.CategoryId },
+                    category
+                );
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { message = ex.Message });
+            }
         }
 
         // PUT: api/category/1
