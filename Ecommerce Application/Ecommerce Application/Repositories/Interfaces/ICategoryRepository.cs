@@ -1,3 +1,4 @@
+
 using Ecommerce.Application.Models;
 
 namespace Ecommerce.API.Repositories.Interfaces
@@ -13,5 +14,11 @@ namespace Ecommerce.API.Repositories.Interfaces
         Task UpdateAsync(Category category);
 
         Task DeleteAsync(Category category);
+
+        Task<bool> ExistsByNameAsync(
+            string categoryName,
+            int? excludeCategoryId = null);
+
+        Task<bool> HasProductsAsync(int categoryId);
     }
 }

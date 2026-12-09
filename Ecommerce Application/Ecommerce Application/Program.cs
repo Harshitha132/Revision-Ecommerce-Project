@@ -1,10 +1,19 @@
 using Ecommerce.Application.Data;
+using Scalar.AspNetCore;
 using Microsoft.EntityFrameworkCore;
+using Ecommerce.API.Repositories.Interfaces;
+using Ecommerce.API.Repositories.Implementations;
+using Ecommerce.API.Services.Interfaces;
+using Ecommerce.API.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Register services
 builder.Services.AddControllers();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddOpenApi();
 builder.Services.AddCors(options =>
 {
@@ -34,6 +43,7 @@ using (var scope = app.Services.CreateScope())
 
 // Configure HTTP request pipeline
 app.MapOpenApi();
+app.MapScalarApiReference();
 app.UseCors("AllowAngular");
 app.UseHttpsRedirection();
 app.UseAuthorization();

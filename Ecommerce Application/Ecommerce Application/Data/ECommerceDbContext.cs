@@ -80,6 +80,9 @@ namespace Ecommerce.Application.Data
             modelBuilder.Entity<Inventory>()
                 .HasIndex(i => i.ProductId)
                 .IsUnique();
+            modelBuilder.Entity<Order>()
+    .Property(o => o.TotalAmount)
+    .HasPrecision(18, 2);
         }
 
     }

@@ -1,3 +1,4 @@
+
 using Ecommerce.API.Repositories.Interfaces;
 using Ecommerce.Application.Data;
 using Ecommerce.Application.Models;
@@ -16,7 +17,9 @@ namespace Ecommerce.API.Repositories.Implementations
 
         public async Task<IEnumerable<Category>> GetAllAsync()
         {
-            return await _context.Categories.ToListAsync();
+            return await _context.Categories
+                .AsNoTracking()
+                .ToListAsync();
         }
 
         public async Task<Category?> GetByIdAsync(int id)
@@ -35,7 +38,6 @@ namespace Ecommerce.API.Repositories.Implementations
 
         public async Task UpdateAsync(Category category)
         {
-            _context.Categories.Update(category);
             await _context.SaveChangesAsync();
         }
 
@@ -44,5 +46,22 @@ namespace Ecommerce.API.Repositories.Implementations
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<bool> ExistsByNameAsync(
+            string categoryName,
+            int? excludeCategoryId = null)
+        {
+            return await _context.Categories.AnyAsync(c =>
+                c.CategoryName == categoryName &&
+                (!excludeCategoryId.HasValue ||
+                 c.CategoryId != excludeCategoryId.Value));
+        }
+
+        public async Task<bool> HasProductsAsync(int categoryId)
+        {
+            return await _context.Products
+                .AnyAsync(p => p.CategoryId == categoryId);
+        }
+      
     }
 }
