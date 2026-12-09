@@ -1,0 +1,37 @@
+
+<header class="navbar">
+
+  <div class="page-info">
+    <h2>Welcome Back!</h2>
+    <p>Manage your store efficiently.</p>
+  </div>
+
+  <div class="navbar-actions">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input type="text" placeholder="Search anything..." />
+    </div>
+
+    <button
+  class="theme-btn"
+  (click)="themeService.toggleTheme()"
+  aria-label="Toggle theme">
+  {{ themeService.currentTheme() === 'light' ? '🌙' : '☀️' }}
+</button>
+
+    <button class="notification-btn" aria-label="Notifications">
+      ♧
+    </button>
+
+    <div class="profile">
+      <div class="profile-avatar">A</div>
+      <div class="profile-info">
+        <strong>Admin</strong>
+        <small>Administrator</small>
+      </div>
+    </div>
+
+  </div>
+
+</header>

@@ -1,23 +1,27 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { Products } from './pages/products/products';
-import { Cart } from './pages/cart/cart';
+
+import { Layout } from './shared/layout/layout';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { CategoryManagement } from './pages/categories/category-management/category-management';
+
 export const routes: Routes = [
-      {
+  {
     path: '',
-    redirectTo: '/home',
-    pathMatch: 'full'
-  },
-  {
-    path: 'home',
-    component: Home
-  },
-  {
-  path: 'products',
-  component: Products
-},
-{
-  path: 'cart',
-  component: Cart
-}
+    component: Layout,
+    children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        component: Dashboard
+      },
+      {
+        path: 'categories',
+        component: CategoryManagement
+      }
+    ]
+  }
 ];

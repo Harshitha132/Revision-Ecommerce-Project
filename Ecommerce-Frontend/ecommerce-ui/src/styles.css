@@ -4,3 +4,51 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* LIGHT THEME */
+:root,
+[data-theme="light"] {
+  --app-bg: #f5f7fb;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #f8fafc;
+
+  --text-primary: #172033;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --border-color: #e2e8f0;
+  --hover-bg: #f1f5f9;
+
+  --primary-color: #4f46e5;
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --app-bg: #0f172a;
+  --sidebar-bg: #111c32;
+  --card-bg: #172338;
+  --input-bg: #1e293b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: #334155;
+  --hover-bg: #263449;
+
+  --primary-color: #818cf8;
+}
+
+/* GLOBAL STYLES */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition: background 0.2s ease, color 0.2s ease;
+}
