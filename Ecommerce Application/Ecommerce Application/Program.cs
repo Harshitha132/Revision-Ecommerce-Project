@@ -41,12 +41,13 @@ using (var scope = app.Services.CreateScope())
         $"Database Connected: {dbContext.Database.CanConnect()}");
 }
 
-// Configure HTTP request pipeline
+app.UseHttpsRedirection();
+
+app.UseCors("AllowAngular");
+
+app.UseAuthorization();
+
 app.MapOpenApi();
 app.MapScalarApiReference();
-app.UseCors("AllowAngular");
-app.UseHttpsRedirection();
-app.UseAuthorization();
 app.MapControllers();
-
 app.Run();

@@ -1,1 +1,222 @@
-<p>category-management works!</p>
+
+<div class="category-page">
+
+  <div class="page-header">
+    <div>
+      <h2>Category Management</h2>
+      <p>Manage your product categories.</p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-btn"
+      (click)="openAddForm()">
+      + Add Category
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  @if (successMessage()) {
+    <div class="success-message">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <!-- Error Message -->
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Category Count -->
+  <div class="category-count">
+    Total Categories: {{ categories().length }}
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="loading">
+      Loading categories...
+    </div>
+  }
+
+  <!-- Category Table -->
+  @if (!isLoading()) {
+
+    @if (categories().length > 0) {
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category Name</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (category of categories(); track category.categoryId) {
+              <tr>
+                <td>{{ category.categoryId }}</td>
+
+                <td>{{ category.categoryName }}</td>
+
+                <td>{{ category.description || '-' }}</td>
+
+                <td>
+                  <span
+                    [class.active]="category.isActive"
+                    [class.inactive]="!category.isActive">
+                    {{ category.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="edit-btn"
+                    (click)="openEditForm(category)">
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    [disabled]="deletingId() === category.categoryId"
+                    (click)="deleteCategory(category.categoryId)">
+                    {{ deletingId() === category.categoryId
+                      ? 'Deleting...'
+                      : 'Delete' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    } @else {
+      <div class="empty-state">
+        No categories found. Add your first category.
+      </div>
+    }
+  }
+
+  <!-- Add / Edit Form -->
+  @if (showForm()) {
+
+    <div class="modal-overlay">
+
+      <div class="category-modal">
+
+        <div class="modal-header">
+          <h3>
+            {{ isEditMode() ? 'Edit Category' : 'Add Category' }}
+          </h3>
+
+          <button
+            type="button"
+            class="close-btn"
+            [disabled]="isSaving()"
+            (click)="closeForm()">
+            ×
+          </button>
+        </div>
+
+        <form
+          [formGroup]="categoryForm"
+          (ngSubmit)="saveCategory()">
+
+          <div class="form-group">
+            <label for="categoryName">Category Name</label>
+
+            <input
+              id="categoryName"
+              type="text"
+              formControlName="categoryName"
+              placeholder="Enter category name" />
+
+            @if (
+              categoryForm.controls.categoryName.touched &&
+              categoryForm.controls.categoryName.invalid
+            ) {
+              <small class="field-error">
+                @if (categoryForm.controls.categoryName.errors?.['required']) {
+                  Category name is required.
+                } @else if (categoryForm.controls.categoryName.errors?.['maxlength']) {
+                  Maximum 100 characters allowed.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+
+            <textarea
+              id="description"
+              rows="3"
+              formControlName="description"
+              placeholder="Enter description">
+            </textarea>
+
+            @if (categoryForm.controls.description.errors?.['maxlength']) {
+              <small class="field-error">
+                Maximum 500 characters allowed.
+              </small>
+            }
+          </div>
+
+          @if (isEditMode()) {
+            <div class="form-group checkbox-group">
+              <input
+                id="isActive"
+                type="checkbox"
+                formControlName="isActive" />
+
+              <label for="isActive">Active</label>
+            </div>
+          }
+
+          @if (errorMessage()) {
+            <div class="error-message">
+              {{ errorMessage() }}
+            </div>
+          }
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="secondary-btn"
+              [disabled]="isSaving()"
+              (click)="closeForm()">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="primary-btn"
+              [disabled]="isSaving()">
+
+              @if (isSaving()) {
+                Saving...
+              } @else {
+                {{ isEditMode() ? 'Update Category' : 'Save Category' }}
+              }
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+</div>
