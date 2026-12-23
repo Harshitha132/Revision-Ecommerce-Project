@@ -2,11 +2,12 @@
 using Ecommerce.API.DTOs.Product;
 using Ecommerce.API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Ecommerce.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class ProductController : ControllerBase
     {
         private readonly IProductService _productService;
@@ -37,6 +38,7 @@ namespace Ecommerce.API.Controllers
         }
 
         // POST: api/product
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CreateProductDto dto)
         {
@@ -57,6 +59,7 @@ namespace Ecommerce.API.Controllers
         }
 
         // PUT: api/product/1
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(
             int id,
@@ -78,6 +81,7 @@ namespace Ecommerce.API.Controllers
         }
 
         // DELETE: api/product/1
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
